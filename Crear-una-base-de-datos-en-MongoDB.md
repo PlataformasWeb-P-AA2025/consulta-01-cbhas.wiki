@@ -1,5 +1,5 @@
-```bash
 **Opción 1: Usando la consola (`mongosh`)**
+```bash
 mongosh
 use baseDatosSebas
 db.createCollection("informacion2022")
