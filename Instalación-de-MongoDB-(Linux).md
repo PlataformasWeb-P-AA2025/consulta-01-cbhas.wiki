@@ -1,6 +1,6 @@
 Si estás usando Ubuntu 24.04 LTS (Noble), esta es la forma oficial, segura y sencilla para instalar MongoDB 8.0. Te voy a explicar cada paso para que no sea solo copiar y pegar, sino que entiendas qué hace cada cosa.
 
-**1. Requisitos previos: instala las herramientas necesarias**
+## 1. Requisitos previos: instala las herramientas necesarias<br>
 _Primero tenemos que instalar un par de programas que nos van a ayudar en la instalación:_
 ```bash
 sudo apt-get install gnupg curl
@@ -11,7 +11,7 @@ _* `curl` es para bajar archivos desde internet directamente en la terminal._
 
 ***
 
-**2. Agregar la clave GPG oficial de MongoDB**
+## 2. Agregar la clave GPG oficial de MongoDB<br>
 _Esto es súper importante porque garantiza que lo que vamos a descargar viene directo de MongoDB y no de alguien que quiera hacer trampa._
 ```bash
 curl -fsSL https://www.mongodb.org/static/pgp/server-8.0.asc | \
@@ -22,7 +22,7 @@ _Lo que hace aquí es bajar la clave y ponerla en un lugar seguro para que el si
 
 ***
 
-**3. Agregar el repositorio oficial de MongoDB**
+## 3. Agregar el repositorio oficial de MongoDB<br>
 _Le decimos al sistema dónde buscar MongoDB:_
 ```bash
 echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-8.0.gpg ] https://repo.mongodb.org/apt/ubuntu noble/mongodb-org/8.0 multiverse" | \
@@ -33,7 +33,7 @@ _Con esto, nuestro Ubuntu sabe dónde buscar la versión oficial de MongoDB para
 
 ***
 
-**4. Actualizamos la lista de paquetes**
+## 4. Actualizamos la lista de paquetes
 ```bash
 sudo apt-get update
 ```
@@ -42,7 +42,7 @@ _Esto es como refrescar la lista para que el sistema sepa qué software nuevo es
 
 ***
 
-**5. Instalamos MongoDB**
+## 5. Instalamos MongoDB
 ```bash
 sudo apt-get install -y mongodb-org
 ```
@@ -51,7 +51,7 @@ _Ahora sí, lo instalamos completo_
 
 ***
 
-**6. Verificamos que el sistema esté activo**<br>
+## 6. Verificamos que el sistema esté activo<br>
 _Antes de arrancar MongoDB, chequeamos que el proceso del sistema principal esté activo (esto es más para estar seguros de que todo va bien con el sistema operativo)._
 ```bash
 ps --no-headers -o comm 1
@@ -61,7 +61,7 @@ _Esto debe devolver:_
 
 ***
 
-**7. Iniciamos el servicio de MongoDB**<br>
+## 7. Iniciamos el servicio de MongoDB<br>
 _Ahora sí, arrancamos el servicio para que MongoDB empiece a funcionar en segundo plano._
 ```bash
 sudo systemctl start mongod
@@ -70,7 +70,7 @@ sudo systemctl start mongod
 
 ***
 
-**8. Confirmamos que MongoDB esté corriendo bien**<br>
+## 8. Confirmamos que MongoDB esté corriendo bien<br>
 _Para asegurarnos de que MongoDB está activo y sin problemas, revisamos su estado:_
 ```bash
 sudo systemctl status mongod
